@@ -101,7 +101,7 @@ Built with Java 17, Spring Boot, PostgreSQL, Redis, Angular and FastAPI.
  
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mohd-rizwan-a71981194/)
 [![Gmail](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:mr659612@gmail.com)
-[![Resume](https://img.shields.io/badge/Resume-PDF-555555?style=for-the-badge&logo=readthedocs&logoColor=white)](./Mohd_Rizwan_Resume.pdf)
+[![Resume](https://img.shields.io/badge/Resume-PDF-555555?style=for-the-badge&logo=readthedocs&logoColor=white)](./Resume_Rizwan.pdf)
  
 ---
  
