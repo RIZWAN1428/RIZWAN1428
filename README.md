@@ -1,4 +1,4 @@
-# Hi 👋, I'm Mohd Rizwan
+# Hi, I'm Mohd Rizwan
  
 ### Software Engineer | Full Stack & Applied AI | Angular • TypeScript • Python • Java/Spring Boot • FastAPI • RAG • Computer Vision • AWS
  
