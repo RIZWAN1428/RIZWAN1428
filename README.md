@@ -20,19 +20,27 @@ I build full-stack healthcare applications and ship the AI inside them: computer
 ---
  
 ## 🏥 Featured Project: SwasthyaQueue
- 
-A multi-tenant hospital queue and triage system, built to learn backend engineering properly, now growing an AI layer.
+
+**Live demo → [http://65.0.99.240](http://65.0.99.240)** (login: `admin` / `admin123`)
+
+A multi-tenant hospital queue and triage system with an AI layer, deployed on AWS.
 [View the repo →](https://github.com/RIZWAN1428/SwasthyaQueue)
  
 - **Priority queue** that mixes severity with waiting time ("aging"), so critical patients go first and nobody waits forever
-- **Pre-checkup router**: a patient can't join a department until the prerequisite tests (a blood test, for example) are completed
-- **Many hospitals, one app**: the hospital ID travels inside the signed JWT, so each hospital only ever sees its own data
-- **Concurrency**: optimistic locking, database unique constraints and `@Async` alerts. Each race condition was reproduced on purpose before fixing it. Also removed an N+1 query
+- **AI triage assistant**: staff type symptoms, an LLM (Groq/Qwen) suggests department + severity (1–5). The suggestion auto-fills the form but staff can override
+- **Document OCR & RAG**: upload a prescription photo, OCR extracts text, staff ask questions about it — grounded in the extracted content
+- **Kafka alerts**: wait-time alerts moved from `@Async` threads to a Kafka topic — messages survive restarts, backpressure is handled, and consumers scale independently
+- **Observability**: Spring Actuator → Prometheus → Grafana dashboards (JVM heap, HTTP rate, response time, Kafka alerts counter)
+- **Dashboard**: metric cards + charts (tokens per department bar chart, severity distribution color-coded green-to-red)
+- **Pre-checkup router**: prerequisite departments must be completed before a patient can join the next one
+- **Multi-tenancy**: hospital ID in the JWT, never from the request body — each hospital sees only its own data
+- **Concurrency**: optimistic locking, database unique constraints, Postgres sequences. Each race condition was reproduced on purpose before fixing
 - **Redis** caches live priority scores, with a scheduled sync back to PostgreSQL
-- **JUnit 5 + Mockito** tests run on every push with GitHub Actions
-- **OCR service**: patients' prescriptions and lab reports are uploaded and read by a Python FastAPI service called from Spring Boot
-- **In progress, RAG over patient documents**: extracted text is chunked, embedded and searched semantically (done); LLM answer generation is next
-Built with Java 17, Spring Boot, PostgreSQL, Redis, Angular and FastAPI.
+- **AWS deployment**: EC2 (t3.micro, Mumbai) running Spring Boot + nginx reverse proxy for Angular
+- **CI/CD**: GitHub Actions on every push, Jenkins pipeline (Jenkinsfile) with 5 stages
+- **Kubernetes**: production-ready manifests (Deployment with 2 replicas, Service, ConfigMap, Secret, health probes)
+
+Built with Java 21, Spring Boot 4, PostgreSQL, Redis, Kafka, Angular, FastAPI, Docker Compose, AWS EC2, Prometheus and Grafana.
  
 ---
 ## 🤖 Featured Project: Code Explainer (LoRA Fine-Tuning)
@@ -53,12 +61,10 @@ Built with Hugging Face transformers, PEFT, datasets, sentence-transformers and 
 ---
 ## 🎯 Current Focus
  
-- Finishing **RAG** in SwasthyaQueue: LLM answers grounded in the retrieved documents, with tenant-safe search per hospital
-- **Vector databases** (pgvector, FAISS) for retrieval systems
-- **Cloud**: deploying SwasthyaQueue on **AWS** with Docker and a GitHub Actions pipeline
+- Optimizing **SwasthyaQueue frontend**: role-based views (admin vs staff vs public), global toaster notifications, UI polish
 - **Agent frameworks** (LangChain, LangGraph) for building tool-using AI agents
 - **Fine-tuning** (LoRA/PEFT) — shipped a code-explainer; next: RAGAS-style LLM eval
-- Sharpening **DSA** fundamentals (NeetCode 150)
+- Sharpening **DSA** fundamentals (NeetCode 150 in Java)
 ---
  
 ## 🛠️ Tech Stack
@@ -77,6 +83,7 @@ Built with Hugging Face transformers, PEFT, datasets, sentence-transformers and 
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
 ![Django](https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white)
 ![Celery](https://img.shields.io/badge/Celery-37814A?style=for-the-badge&logo=celery&logoColor=white)
+![Apache Kafka](https://img.shields.io/badge/Apache_Kafka-231F20?style=for-the-badge&logo=apachekafka&logoColor=white)
  
 ### Databases
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
@@ -96,9 +103,14 @@ Built with Hugging Face transformers, PEFT, datasets, sentence-transformers and 
 ### Cloud, DevOps & Testing
 ![AWS](https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonaws&logoColor=FF9900)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
+![Jenkins](https://img.shields.io/badge/Jenkins-D24939?style=for-the-badge&logo=jenkins&logoColor=white)
+![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=for-the-badge&logo=prometheus&logoColor=white)
+![Grafana](https://img.shields.io/badge/Grafana-F46800?style=for-the-badge&logo=grafana&logoColor=white)
 ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
 ![JUnit5](https://img.shields.io/badge/JUnit5-25A162?style=for-the-badge&logo=junit5&logoColor=white)
+![Nginx](https://img.shields.io/badge/Nginx-009639?style=for-the-badge&logo=nginx&logoColor=white)
  
 ---
  
@@ -121,4 +133,3 @@ Built with Hugging Face transformers, PEFT, datasets, sentence-transformers and 
 ---
  
 ⭐️ Open to **Full-Stack Engineer**, **AI/ML Full-Stack Engineer** and **Applied AI Engineer** roles · Hybrid or remote · Can join immediately
- 
