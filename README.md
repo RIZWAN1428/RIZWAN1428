@@ -59,11 +59,25 @@ My end-to-end LLM fine-tune: teaching a small model to explain code in one plain
 Built with Hugging Face transformers, PEFT, datasets, sentence-transformers and the Groq API.
 
 ---
+## 🔎 Featured Project: RAG Evaluation with RAGAS
+
+A retrieval-augmented generation pipeline over a Wikipedia article, built with two vector stores and evaluated properly with RAGAS — not just eyeballed.
+[View the repo →](https://github.com/RIZWAN1428/rag-ragas-eval)
+
+- **Two vector stores**: FAISS (fast, in-memory) and ChromaDB (persistent to disk) — same ranked results, different speed/persistence trade-off
+- **Pipeline**: Wikipedia → chunk → embed (MiniLM) → retrieve → augment the prompt → generate with Groq
+- **RAGAS evaluation**: scored faithfulness, answer relevancy, context precision and context recall using an LLM-as-judge
+- **Debugging the scores**: context_recall first came out at 0.67 — per-sample scores traced it to a wrong date in my reference answer, not the pipeline; fixing the ground truth took it to 1.00
+- **Final scores**: faithfulness 1.00 · answer_relevancy 0.97 · context_precision 0.94 · context_recall 1.00
+
+Built with sentence-transformers, FAISS, ChromaDB, RAGAS and the Groq API.
+
+---
 ## 🎯 Current Focus
  
 - Optimizing **SwasthyaQueue frontend**: role-based views (admin vs staff vs public), global toaster notifications, UI polish
 - **Agent frameworks** (LangChain, LangGraph) for building tool-using AI agents
-- **Fine-tuning** (LoRA/PEFT) — shipped a code-explainer; next: RAGAS-style LLM eval
+- **agentic RAG**
 - Sharpening **DSA** fundamentals (NeetCode 150 in Java)
 ---
  
