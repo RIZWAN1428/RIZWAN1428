@@ -35,14 +35,29 @@ A multi-tenant hospital queue and triage system, built to learn backend engineer
 Built with Java 17, Spring Boot, PostgreSQL, Redis, Angular and FastAPI.
  
 ---
- 
+## 🤖 Featured Project: Code Explainer (LoRA Fine-Tuning)
+
+My end-to-end LLM fine-tune: teaching a small model to explain code in one plain sentence, trained on a free Colab T4 with LoRA/PEFT.
+[View the repo →](https://github.com/RIZWAN1428/model-finetune-lora) · [Model on Hugging Face →](https://huggingface.co/Rizz342/code-explainer-lora)
+
+- **LoRA/PEFT**: froze the 494M-param base (Qwen 2.5 0.5B) and trained a ~540K-param adapter (~0.1%), so the whole run fits on a free T4; final adapter is only ~2 MB
+- **Why fine-tune**: the base model rambled and invented details not in the code — I wanted short, accurate, consistent explanations
+- **Data pipeline**: 50 hand-written code→explanation pairs, then scaled to 85 with Groq-generated examples, spot-checked for quality
+- **Evaluation**: held-out test set scored by semantic similarity (sentence-transformers cosine), averaged across 10 snippets
+- **Result**: expanding the dataset lifted average similarity from **0.724 → 0.840**, with weak cases improving sharply (one jumped 0.57 → 0.94)
+
+![Code Explainer evaluation](./code-explainer-eval.png)
+
+Built with Hugging Face transformers, PEFT, datasets, sentence-transformers and the Groq API.
+
+---
 ## 🎯 Current Focus
  
 - Finishing **RAG** in SwasthyaQueue: LLM answers grounded in the retrieved documents, with tenant-safe search per hospital
 - **Vector databases** (pgvector, FAISS) for retrieval systems
 - **Cloud**: deploying SwasthyaQueue on **AWS** with Docker and a GitHub Actions pipeline
 - **Agent frameworks** (LangChain, LangGraph) for building tool-using AI agents
-- **Fine-tuning** (LoRA/PEFT) and **LLM evaluation** (RAGAS)
+- **Fine-tuning** (LoRA/PEFT) — shipped a code-explainer; next: RAGAS-style LLM eval
 - Sharpening **DSA** fundamentals (NeetCode 150)
 ---
  
