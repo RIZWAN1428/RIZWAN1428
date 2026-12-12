@@ -46,7 +46,7 @@ My end-to-end LLM fine-tune: teaching a small model to explain code in one plain
 - **Evaluation**: held-out test set scored by semantic similarity (sentence-transformers cosine), averaged across 10 snippets
 - **Result**: expanding the dataset lifted average similarity from **0.724 → 0.840**, with weak cases improving sharply (one jumped 0.57 → 0.94)
 
-![Code Explainer evaluation](./code-explainer-eval.png)
+![Code Explainer evaluation](./eval_before_after.png)
 
 Built with Hugging Face transformers, PEFT, datasets, sentence-transformers and the Groq API.
 
