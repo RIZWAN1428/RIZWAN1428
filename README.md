@@ -21,7 +21,7 @@ I build full-stack healthcare applications and ship the AI inside them: computer
  
 ## 🏥 Featured Project: SwasthyaQueue
 
-**Live demo → [http://65.0.99.240](http://65.0.99.240)** (login: `admin` / `admin123`)
+> **Live Demo:** [http://65.0.99.240](http://65.0.99.240) (HTTP) | HTTPS available via Cloudflare Tunnel (login: `admin` / `admin123`)
 
 A multi-tenant hospital queue and triage system with an AI layer, deployed on AWS.
 [View the repo →](https://github.com/RIZWAN1428/SwasthyaQueue)
