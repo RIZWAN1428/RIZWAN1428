@@ -1,6 +1,6 @@
 # Hi, I'm Mohd Rizwan
  
-### Software Engineer | Full Stack & Applied AI | Angular • TypeScript • Python • Java/Spring Boot • FastAPI • RAG • Computer Vision • AWS
+### Software Engineer | Full Stack & Applied AI | Angular • TypeScript • Python • Java/Spring Boot • FastAPI • LangGraph • RAG • Computer Vision • AWS
  
 I build full-stack healthcare applications and ship the AI inside them: computer vision, speech and NLP pipelines, OCR, and now RAG/LLM features.
  
@@ -43,6 +43,21 @@ A multi-tenant hospital queue and triage system with an AI layer, deployed on AW
 Built with Java 21, Spring Boot 4, PostgreSQL, Redis, Kafka, Angular, FastAPI, Docker Compose, AWS EC2, Prometheus and Grafana.
  
 ---
+## 🔬 Featured Project: ResearchBot
+
+An AI research agent built on LangGraph: give it a topic, it plans search queries, searches the web, decides whether it has enough, and writes back a cited summary — then answers follow-up questions from the same sources.
+[View the repo →](https://github.com/RIZWAN1428/researchbot)
+
+- **LangGraph state machine**: the agent is a graph of nodes (plan → search → summarize) with a **conditional edge** that loops back to search when sources are thin — a real state machine, not a fixed chain
+- **Tool-using pipeline**: Groq generates the search queries, Tavily runs them and returns page text, then Groq writes a structured summary with the source URL cited after each claim
+- **Persistence**: every run — session, summary and all its sources — saved to PostgreSQL via SQLAlchemy
+- **Follow-up Q&A**: ask deeper questions about a past run, answered from the stored sources with no new search
+- **FastAPI backend**: clean endpoints with auto Swagger docs at `/docs`
+- **In progress**: RAGAS evaluation, and an LLM-judged "is this enough?" decision in place of a fixed source count
+
+Built with Python, FastAPI, LangGraph, LangChain, Groq, Tavily, PostgreSQL and SQLAlchemy.
+
+---
 ## 🤖 Featured Project: Code Explainer (LoRA Fine-Tuning)
 
 My end-to-end LLM fine-tune: teaching a small model to explain code in one plain sentence, trained on a free Colab T4 with LoRA/PEFT.
@@ -75,9 +90,9 @@ Built with sentence-transformers, FAISS, ChromaDB, RAGAS and the Groq API.
 ---
 ## 🎯 Current Focus
  
+- Building **ResearchBot** — a tool-using AI agent on LangChain/LangGraph (web search, multi-source summarization, follow-up Q&A)
+- **Agentic RAG**
 - Optimizing **SwasthyaQueue frontend**: role-based views (admin vs staff vs public), global toaster notifications, UI polish
-- **Agent frameworks** (LangChain, LangGraph) for building tool-using AI agents
-- **agentic RAG**
 - Sharpening **DSA** fundamentals (NeetCode 150 in Java)
 ---
  
@@ -108,6 +123,8 @@ Built with sentence-transformers, FAISS, ChromaDB, RAGAS and the Groq API.
 ### AI / ML
 ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
 ![Hugging Face](https://img.shields.io/badge/Hugging%20Face-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black)
+![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?style=for-the-badge)
 ![YOLO / CV](https://img.shields.io/badge/YOLO%20%2F%20CV-000000?style=for-the-badge&logo=opencv&logoColor=white)
 ![LLM](https://img.shields.io/badge/LLM-412991?style=for-the-badge)
 ![RAG](https://img.shields.io/badge/RAG-5A3E8C?style=for-the-badge)
