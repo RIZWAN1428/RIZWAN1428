@@ -28,6 +28,8 @@ A multi-tenant hospital queue and triage system with an AI layer, deployed on AW
  
 - **Priority queue** that mixes severity with waiting time ("aging"), so critical patients go first and nobody waits forever
 - **AI triage assistant**: staff type symptoms, an LLM (Groq/Qwen) suggests department + severity (1–5). The suggestion auto-fills the form but staff can override
+- **Patient chatbot (LangGraph)**: a conversational assistant on the public landing page — patients ask about wait times or departments, and the LLM calls tools (`check_queue`, `list_departments`) that hit the Spring Boot API for real-time data. Built as a LangGraph state machine with tool calling
+- **Public landing page & live queue board**: patients see a chatbot and a TV-screen-style board showing all departments with waiting patients, token numbers, and severity labels — auto-refreshes every 15 seconds, no login needed
 - **Document OCR & RAG**: upload a prescription photo, OCR extracts text, staff ask questions about it — grounded in the extracted content
 - **Kafka alerts**: wait-time alerts moved from `@Async` threads to a Kafka topic — messages survive restarts, backpressure is handled, and consumers scale independently
 - **Observability**: Spring Actuator → Prometheus → Grafana dashboards (JVM heap, HTTP rate, response time, Kafka alerts counter)
@@ -40,7 +42,7 @@ A multi-tenant hospital queue and triage system with an AI layer, deployed on AW
 - **CI/CD**: GitHub Actions on every push, Jenkins pipeline (Jenkinsfile) with 5 stages
 - **Kubernetes**: production-ready manifests (Deployment with 2 replicas, Service, ConfigMap, Secret, health probes)
 
-Built with Java 21, Spring Boot 4, PostgreSQL, Redis, Kafka, Angular, FastAPI, Docker Compose, AWS EC2, Prometheus and Grafana.
+Built with Java 21, Spring Boot 4, PostgreSQL, Redis, Kafka, Angular, FastAPI, LangGraph, LangChain, Docker Compose, AWS EC2, Prometheus and Grafana.
  
 ---
 ## 🔬 Featured Project: ResearchBot
@@ -91,8 +93,9 @@ Built with sentence-transformers, FAISS, ChromaDB, RAGAS and the Groq API.
 ## 🎯 Current Focus
  
 - Building **ResearchBot** — a tool-using AI agent on LangChain/LangGraph (web search, multi-source summarization, follow-up Q&A)
-- **Agentic RAG**
-- Optimizing **SwasthyaQueue frontend**: role-based views (admin vs staff vs public), global toaster notifications, UI polish
+- **Agentic RAG** and LLM tool-calling patterns
+- Optimizing **SwasthyaQueue**: role-based views (admin vs staff vs public), chatbot improvements, UI polish
+- Learning **Rust** from scratch — building a port-scanner CLI (`portwatch`)
 - Sharpening **DSA** fundamentals (NeetCode 150 in Java)
 ---
  
