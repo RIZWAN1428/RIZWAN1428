@@ -1,6 +1,6 @@
 # Hi, I'm Mohd Rizwan
  
-### Full Stack + AI Engineer | Angular • TypeScript • Python • Java/Spring Boot • FastAPI • LangGraph • RAG • Computer Vision • AWS
+### Full Stack + AI Engineer | Java • Spring Boot • Angular • Python • FastAPI • PostgreSQL • RAG • AI Agents (LangGraph) • Docker • AWS
  
 Full Stack Engineer (Java, Spring Boot, Angular, Python) who adds RAG, LLM chatbots and AI agents to real products. 3 years of experience, 1.5 in development.
  
@@ -11,11 +11,12 @@ Full Stack Engineer (Java, Spring Boot, Angular, Python) who adds RAG, LLM chatb
 ## 🚀 About Me
  
 - 💼 Software Engineer at **MatheSis Labs**, with 3 years of experience across software engineering and enterprise application support (HCLTech)
-- 🖥️ Full-stack development with **Angular/TypeScript**, **Python (FastAPI, Django)** and **Java/Spring Boot**
-- 🤖 Applied AI in production healthcare products: **YOLO** fine-tuned on 25,000+ images (36 disease classes), **R-CNN**, medical imaging (DICOM/CBCT)
-- 🎙️ Built a real-time **voice diagnostic assistant**: faster-whisper (STT), a DeBERTa-v3 NLI cross-encoder, a Neo4j Bayesian engine and Edge TTS, running fully offline
-- 🪪 Built an **Indian ID validation pipeline**: a PAN vs Aadhaar classifier followed by PaddleOCR field extraction
-- 🗄️ Working with PostgreSQL, MySQL, Neo4j, Redis/Celery, Docker and AWS
+- 🖥️ Build and maintain healthcare web applications and dashboards with **Angular, TypeScript and Python**, used by **500+ daily active users**
+- 🔄 Co-developed a **Django, PostgreSQL and Redis** data platform with ETL pipelines and Celery async tasks
+- 🤖 Deployed a **YOLO** model, fine-tuned on 25,000+ images, to production with Docker and connected it to the UI
+- 🎙️ Built a real-time **voice diagnostic assistant** and its Python REST API (speech-to-text, Neo4j rules engine, text-to-speech) that starts replying in about 0.85 s on CPU only
+- 🪪 Upgraded an open-source **ID-scanning project** into an internal REST service with a fine-tuned model and regex validation
+- 🗄️ Working with Java, Spring Boot, FastAPI, PostgreSQL, MySQL, Redis, Kafka, Neo4j, Docker and AWS
 - 📍 Based in Delhi NCR, India
 ---
  
@@ -23,7 +24,7 @@ Full Stack Engineer (Java, Spring Boot, Angular, Python) who adds RAG, LLM chatb
 
 > **Live Demo:** [http://65.0.99.240](http://65.0.99.240) (HTTP) | HTTPS available via Cloudflare Tunnel (login: `admin` / `admin123`)
 
-A multi-tenant hospital queue and triage system with an AI layer, deployed on AWS.
+A multi-tenant hospital queue and triage system with 18 REST endpoints and an AI layer, deployed on AWS.
 [View the repo →](https://github.com/RIZWAN1428/SwasthyaQueue)
  
 - **Priority queue** that mixes severity with waiting time ("aging"), so critical patients go first and nobody waits forever
@@ -40,9 +41,9 @@ A multi-tenant hospital queue and triage system with an AI layer, deployed on AW
 - **Redis** caches live priority scores, with a scheduled sync back to PostgreSQL
 - **AWS deployment**: EC2 (t3.micro, Mumbai) running Spring Boot + nginx reverse proxy for Angular
 - **CI/CD**: GitHub Actions on every push, Jenkins pipeline (Jenkinsfile) with 5 stages
-- **Kubernetes**: production-ready manifests (Deployment with 2 replicas, Service, ConfigMap, Secret, health probes)
+- **Kubernetes**: manifests run on Minikube (Deployment with 2 replicas, Service, ConfigMap, Secret, health probes)
 
-Built with Java 21, Spring Boot 4, PostgreSQL, Redis, Kafka, Angular, FastAPI, LangGraph, LangChain, Docker Compose, AWS EC2, Prometheus and Grafana.
+Built with Java 17, Spring Boot 4, PostgreSQL, Redis, Kafka, Angular, FastAPI, LangGraph, LangChain, Docker Compose, AWS EC2, Prometheus and Grafana.
  
 ---
 ## 🔬 Featured Project: ResearchBot
@@ -166,4 +167,4 @@ Built with sentence-transformers, FAISS, ChromaDB, RAGAS and the Groq API.
  
 ---
  
-⭐️ Open to **Full-Stack Engineer**, **AI/ML Full-Stack Engineer** and **Applied AI Engineer** roles · Hybrid or remote · Can join immediately
+⭐️ Open to **Full Stack + AI Engineer** and **Full Stack Engineer** roles · Hybrid or remote · Can join immediately
