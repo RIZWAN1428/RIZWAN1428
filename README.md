@@ -1,8 +1,8 @@
 # Hi, I'm Mohd Rizwan
  
-### Software Engineer | Full Stack & Applied AI | Angular • TypeScript • Python • Java/Spring Boot • FastAPI • LangGraph • RAG • Computer Vision • AWS
+### Full Stack + AI Engineer | Angular • TypeScript • Python • Java/Spring Boot • FastAPI • LangGraph • RAG • Computer Vision • AWS
  
-I build full-stack healthcare applications and ship the AI inside them: computer vision, speech and NLP pipelines, OCR, and now RAG/LLM features.
+Full Stack Engineer (Java, Spring Boot, Angular, Python) who adds RAG, LLM chatbots and AI agents to real products. 3 years of experience, 1.5 in development.
  
 [![Profile Views](https://komarev.com/ghpvc/?username=RIZWAN1428&label=Profile%20Views&color=0e75b6&style=flat)](https://github.com/RIZWAN1428)
  
@@ -10,7 +10,7 @@ I build full-stack healthcare applications and ship the AI inside them: computer
  
 ## 🚀 About Me
  
-- 💼 Software Engineer at **MatheSis Labs**, with 2.5+ years of experience across software engineering and enterprise application support (HCLTech)
+- 💼 Software Engineer at **MatheSis Labs**, with 3 years of experience across software engineering and enterprise application support (HCLTech)
 - 🖥️ Full-stack development with **Angular/TypeScript**, **Python (FastAPI, Django)** and **Java/Spring Boot**
 - 🤖 Applied AI in production healthcare products: **YOLO** fine-tuned on 25,000+ images (36 disease classes), **R-CNN**, medical imaging (DICOM/CBCT)
 - 🎙️ Built a real-time **voice diagnostic assistant**: faster-whisper (STT), a DeBERTa-v3 NLI cross-encoder, a Neo4j Bayesian engine and Edge TTS, running fully offline
